@@ -1,0 +1,135 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث",
+    "retry": "إعادة المحاولة",
+    "submit": "إرسال",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "chat": "محادثة",
+    "onboarding": "البدء",
+    "schedule": "الجدول",
+    "fees": "الرسوم",
+    "tickets": "التذاكر",
+    "knowledge": "قاعدة المعرفة",
+    "prompts": "المطالبات",
+    "analytics": "التحليلات",
+    "settings": "الإعدادات",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "signOut": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "resetPassword": "إعادة تعيين كلمة المرور",
+    "rememberMe": "تذكرني",
+    "createAccount": "إنشاء حساب",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟",
+    "dontHaveAccount": "ليس لديك حساب؟"
+  },
+  "dashboard": {
+    "welcome": "مرحباً بعودتك",
+    "quickActions": "الإجراءات السريعة",
+    "recentTickets": "التذاكر الأخيرة",
+    "upcomingEvents": "الأحداث القادمة",
+    "admissions": "القبول",
+    "fees": "الرسوم",
+    "schedule": "الجدول",
+    "support": "الدعم"
+  },
+  "chat": {
+    "title": "مساعد الذكاء الاصطناعي",
+    "placeholder": "اسألني أي شيء عن دراستك...",
+    "send": "إرسال",
+    "upload": "رفع",
+    "typing": "الذكاء الاصطناعي يكتب...",
+    "sources": "المصادر",
+    "quickReplies": "الردود السريعة",
+    "newChat": "محادثة جديدة"
+  },
+  "onboarding": {
+    "title": "البدء",
+    "progress": "التقدم",
+    "completed": "مكتمل",
+    "pending": "معلق",
+    "blocked": "محظور",
+    "due": "مستحق"
+  },
+  "schedule": {
+    "title": "الجدول",
+    "today": "اليوم",
+    "week": "الأسبوع",
+    "month": "الشهر",
+    "exams": "الامتحانات",
+    "classes": "الفصول",
+    "assignments": "المهام",
+    "noEvents": "لا توجد أحداث مجدولة"
+  },
+  "fees": {
+    "title": "الرسوم",
+    "totalDue": "إجمالي المستحق",
+    "paid": "مدفوع",
+    "pending": "معلق",
+    "overdue": "متأخر",
+    "paymentMethods": "طرق الدفع",
+    "payNow": "ادفع الآن"
+  },
+  "tickets": {
+    "title": "تذاكر الدعم",
+    "createTicket": "إنشاء تذكرة",
+    "status": "الحالة",
+    "priority": "الأولوية",
+    "assignedTo": "مُعيّن لـ",
+    "created": "تم الإنشاء",
+    "updated": "تم التحديث",
+    "open": "مفتوح",
+    "closed": "مغلق",
+    "inProgress": "قيد التنفيذ",
+    "high": "عالي",
+    "medium": "متوسط",
+    "low": "منخفض"
+  },
+  "admin": {
+    "knowledgeBase": "قاعدة المعرفة",
+    "systemPrompts": "مطالبات النظام",
+    "analytics": "التحليلات",
+    "users": "المستخدمون",
+    "settings": "الإعدادات"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "language": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "chinese": "中文"
+  }
+}

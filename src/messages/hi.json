@@ -1,0 +1,135 @@
+{
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफलता",
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "delete": "हटाएं",
+    "edit": "संपादित करें",
+    "close": "बंद करें",
+    "back": "वापस",
+    "next": "अगला",
+    "previous": "पिछला",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "sort": "क्रमबद्ध करें",
+    "refresh": "रिफ्रेश करें",
+    "retry": "पुनः प्रयास करें",
+    "submit": "जमा करें",
+    "confirm": "पुष्टि करें",
+    "yes": "हाँ",
+    "no": "नहीं"
+  },
+  "navigation": {
+    "home": "होम",
+    "dashboard": "डैशबोर्ड",
+    "chat": "चैट",
+    "onboarding": "ऑनबोर्डिंग",
+    "schedule": "समय सारणी",
+    "fees": "फीस",
+    "tickets": "टिकट",
+    "knowledge": "ज्ञान आधार",
+    "prompts": "प्रॉम्प्ट्स",
+    "analytics": "विश्लेषण",
+    "settings": "सेटिंग्स",
+    "profile": "प्रोफाइल",
+    "logout": "लॉग आउट"
+  },
+  "auth": {
+    "signIn": "साइन इन",
+    "signUp": "साइन अप",
+    "signOut": "साइन आउट",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "resetPassword": "पासवर्ड रीसेट करें",
+    "rememberMe": "मुझे याद रखें",
+    "createAccount": "खाता बनाएं",
+    "alreadyHaveAccount": "पहले से खाता है?",
+    "dontHaveAccount": "खाता नहीं है?"
+  },
+  "dashboard": {
+    "welcome": "वापस स्वागत है",
+    "quickActions": "त्वरित कार्य",
+    "recentTickets": "हाल के टिकट",
+    "upcomingEvents": "आगामी घटनाएं",
+    "admissions": "प्रवेश",
+    "fees": "फीस",
+    "schedule": "समय सारणी",
+    "support": "सहायता"
+  },
+  "chat": {
+    "title": "AI सहायक",
+    "placeholder": "अपनी पढ़ाई के बारे में कुछ भी पूछें...",
+    "send": "भेजें",
+    "upload": "अपलोड",
+    "typing": "AI टाइप कर रहा है...",
+    "sources": "स्रोत",
+    "quickReplies": "त्वरित उत्तर",
+    "newChat": "नई चैट"
+  },
+  "onboarding": {
+    "title": "शुरुआत करना",
+    "progress": "प्रगति",
+    "completed": "पूर्ण",
+    "pending": "लंबित",
+    "blocked": "अवरुद्ध",
+    "due": "देय"
+  },
+  "schedule": {
+    "title": "समय सारणी",
+    "today": "आज",
+    "week": "सप्ताह",
+    "month": "महीना",
+    "exams": "परीक्षाएं",
+    "classes": "कक्षाएं",
+    "assignments": "असाइनमेंट",
+    "noEvents": "कोई घटना निर्धारित नहीं"
+  },
+  "fees": {
+    "title": "फीस",
+    "totalDue": "कुल देय",
+    "paid": "भुगतान किया गया",
+    "pending": "लंबित",
+    "overdue": "अतिदेय",
+    "paymentMethods": "भुगतान विधियां",
+    "payNow": "अभी भुगतान करें"
+  },
+  "tickets": {
+    "title": "सहायता टिकट",
+    "createTicket": "टिकट बनाएं",
+    "status": "स्थिति",
+    "priority": "प्राथमिकता",
+    "assignedTo": "असाइन किया गया",
+    "created": "बनाया गया",
+    "updated": "अपडेट किया गया",
+    "open": "खुला",
+    "closed": "बंद",
+    "inProgress": "प्रगति में",
+    "high": "उच्च",
+    "medium": "मध्यम",
+    "low": "कम"
+  },
+  "admin": {
+    "knowledgeBase": "ज्ञान आधार",
+    "systemPrompts": "सिस्टम प्रॉम्प्ट्स",
+    "analytics": "विश्लेषण",
+    "users": "उपयोगकर्ता",
+    "settings": "सेटिंग्स"
+  },
+  "theme": {
+    "light": "हल्का",
+    "dark": "गहरा",
+    "system": "सिस्टम"
+  },
+  "language": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "chinese": "中文"
+  }
+}

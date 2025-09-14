@@ -1,0 +1,135 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "search": "搜索",
+    "filter": "筛选",
+    "sort": "排序",
+    "refresh": "刷新",
+    "retry": "重试",
+    "submit": "提交",
+    "confirm": "确认",
+    "yes": "是",
+    "no": "否"
+  },
+  "navigation": {
+    "home": "首页",
+    "dashboard": "仪表板",
+    "chat": "聊天",
+    "onboarding": "入门",
+    "schedule": "日程",
+    "fees": "费用",
+    "tickets": "工单",
+    "knowledge": "知识库",
+    "prompts": "提示",
+    "analytics": "分析",
+    "settings": "设置",
+    "profile": "个人资料",
+    "logout": "退出登录"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signUp": "注册",
+    "signOut": "退出登录",
+    "email": "邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "forgotPassword": "忘记密码？",
+    "resetPassword": "重置密码",
+    "rememberMe": "记住我",
+    "createAccount": "创建账户",
+    "alreadyHaveAccount": "已有账户？",
+    "dontHaveAccount": "没有账户？"
+  },
+  "dashboard": {
+    "welcome": "欢迎回来",
+    "quickActions": "快速操作",
+    "recentTickets": "最近工单",
+    "upcomingEvents": "即将到来的活动",
+    "admissions": "招生",
+    "fees": "费用",
+    "schedule": "日程",
+    "support": "支持"
+  },
+  "chat": {
+    "title": "AI助手",
+    "placeholder": "问我任何关于你学习的问题...",
+    "send": "发送",
+    "upload": "上传",
+    "typing": "AI正在输入...",
+    "sources": "来源",
+    "quickReplies": "快速回复",
+    "newChat": "新聊天"
+  },
+  "onboarding": {
+    "title": "开始使用",
+    "progress": "进度",
+    "completed": "已完成",
+    "pending": "待处理",
+    "blocked": "已阻止",
+    "due": "到期"
+  },
+  "schedule": {
+    "title": "日程",
+    "today": "今天",
+    "week": "本周",
+    "month": "本月",
+    "exams": "考试",
+    "classes": "课程",
+    "assignments": "作业",
+    "noEvents": "没有安排的活动"
+  },
+  "fees": {
+    "title": "费用",
+    "totalDue": "总欠款",
+    "paid": "已支付",
+    "pending": "待处理",
+    "overdue": "逾期",
+    "paymentMethods": "支付方式",
+    "payNow": "立即支付"
+  },
+  "tickets": {
+    "title": "支持工单",
+    "createTicket": "创建工单",
+    "status": "状态",
+    "priority": "优先级",
+    "assignedTo": "分配给",
+    "created": "创建时间",
+    "updated": "更新时间",
+    "open": "开放",
+    "closed": "已关闭",
+    "inProgress": "进行中",
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "admin": {
+    "knowledgeBase": "知识库",
+    "systemPrompts": "系统提示",
+    "analytics": "分析",
+    "users": "用户",
+    "settings": "设置"
+  },
+  "theme": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "系统"
+  },
+  "language": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "chinese": "中文"
+  }
+}

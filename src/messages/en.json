@@ -1,0 +1,135 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "chat": "Chat",
+    "onboarding": "Onboarding",
+    "schedule": "Schedule",
+    "fees": "Fees",
+    "tickets": "Tickets",
+    "knowledge": "Knowledge Base",
+    "prompts": "Prompts",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "forgotPassword": "Forgot Password?",
+    "resetPassword": "Reset Password",
+    "rememberMe": "Remember me",
+    "createAccount": "Create Account",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?"
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "quickActions": "Quick Actions",
+    "recentTickets": "Recent Tickets",
+    "upcomingEvents": "Upcoming Events",
+    "admissions": "Admissions",
+    "fees": "Fees",
+    "schedule": "Schedule",
+    "support": "Support"
+  },
+  "chat": {
+    "title": "AI Assistant",
+    "placeholder": "Ask me anything about your studies...",
+    "send": "Send",
+    "upload": "Upload",
+    "typing": "AI is typing...",
+    "sources": "Sources",
+    "quickReplies": "Quick Replies",
+    "newChat": "New Chat"
+  },
+  "onboarding": {
+    "title": "Getting Started",
+    "progress": "Progress",
+    "completed": "Completed",
+    "pending": "Pending",
+    "blocked": "Blocked",
+    "due": "Due"
+  },
+  "schedule": {
+    "title": "Schedule",
+    "today": "Today",
+    "week": "Week",
+    "month": "Month",
+    "exams": "Exams",
+    "classes": "Classes",
+    "assignments": "Assignments",
+    "noEvents": "No events scheduled"
+  },
+  "fees": {
+    "title": "Fees",
+    "totalDue": "Total Due",
+    "paid": "Paid",
+    "pending": "Pending",
+    "overdue": "Overdue",
+    "paymentMethods": "Payment Methods",
+    "payNow": "Pay Now"
+  },
+  "tickets": {
+    "title": "Support Tickets",
+    "createTicket": "Create Ticket",
+    "status": "Status",
+    "priority": "Priority",
+    "assignedTo": "Assigned To",
+    "created": "Created",
+    "updated": "Updated",
+    "open": "Open",
+    "closed": "Closed",
+    "inProgress": "In Progress",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "admin": {
+    "knowledgeBase": "Knowledge Base",
+    "systemPrompts": "System Prompts",
+    "analytics": "Analytics",
+    "users": "Users",
+    "settings": "Settings"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "chinese": "中文"
+  }
+}

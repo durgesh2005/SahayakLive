@@ -1,0 +1,135 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "close": "Cerrar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "sort": "Ordenar",
+    "refresh": "Actualizar",
+    "retry": "Reintentar",
+    "submit": "Enviar",
+    "confirm": "Confirmar",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "chat": "Chat",
+    "onboarding": "Incorporación",
+    "schedule": "Horario",
+    "fees": "Tarifas",
+    "tickets": "Tickets",
+    "knowledge": "Base de Conocimiento",
+    "prompts": "Prompts",
+    "analytics": "Análisis",
+    "settings": "Configuración",
+    "profile": "Perfil",
+    "logout": "Cerrar Sesión"
+  },
+  "auth": {
+    "signIn": "Iniciar Sesión",
+    "signUp": "Registrarse",
+    "signOut": "Cerrar Sesión",
+    "email": "Correo",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar Contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "resetPassword": "Restablecer Contraseña",
+    "rememberMe": "Recordarme",
+    "createAccount": "Crear Cuenta",
+    "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+    "dontHaveAccount": "¿No tienes una cuenta?"
+  },
+  "dashboard": {
+    "welcome": "Bienvenido de vuelta",
+    "quickActions": "Acciones Rápidas",
+    "recentTickets": "Tickets Recientes",
+    "upcomingEvents": "Próximos Eventos",
+    "admissions": "Admisiones",
+    "fees": "Tarifas",
+    "schedule": "Horario",
+    "support": "Soporte"
+  },
+  "chat": {
+    "title": "Asistente IA",
+    "placeholder": "Pregúntame cualquier cosa sobre tus estudios...",
+    "send": "Enviar",
+    "upload": "Subir",
+    "typing": "IA está escribiendo...",
+    "sources": "Fuentes",
+    "quickReplies": "Respuestas Rápidas",
+    "newChat": "Nuevo Chat"
+  },
+  "onboarding": {
+    "title": "Comenzando",
+    "progress": "Progreso",
+    "completed": "Completado",
+    "pending": "Pendiente",
+    "blocked": "Bloqueado",
+    "due": "Vencido"
+  },
+  "schedule": {
+    "title": "Horario",
+    "today": "Hoy",
+    "week": "Semana",
+    "month": "Mes",
+    "exams": "Exámenes",
+    "classes": "Clases",
+    "assignments": "Tareas",
+    "noEvents": "No hay eventos programados"
+  },
+  "fees": {
+    "title": "Tarifas",
+    "totalDue": "Total Vencido",
+    "paid": "Pagado",
+    "pending": "Pendiente",
+    "overdue": "Vencido",
+    "paymentMethods": "Métodos de Pago",
+    "payNow": "Pagar Ahora"
+  },
+  "tickets": {
+    "title": "Tickets de Soporte",
+    "createTicket": "Crear Ticket",
+    "status": "Estado",
+    "priority": "Prioridad",
+    "assignedTo": "Asignado a",
+    "created": "Creado",
+    "updated": "Actualizado",
+    "open": "Abierto",
+    "closed": "Cerrado",
+    "inProgress": "En Progreso",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "admin": {
+    "knowledgeBase": "Base de Conocimiento",
+    "systemPrompts": "Prompts del Sistema",
+    "analytics": "Análisis",
+    "users": "Usuarios",
+    "settings": "Configuración"
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "english": "English",
+    "hindi": "हिन्दी",
+    "spanish": "Español",
+    "french": "Français",
+    "arabic": "العربية",
+    "chinese": "中文"
+  }
+}

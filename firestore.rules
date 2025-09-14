@@ -1,0 +1,281 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function hasRole(role) {
+      return isAuthenticated() && request.auth.token.role == role;
+    }
+    
+    function isAdmin() {
+      return hasRole('admin');
+    }
+    
+    function isAdvisorOrAdmin() {
+      return hasRole('advisor') || hasRole('admin');
+    }
+    
+    function hasAnyRole(roles) {
+      return isAuthenticated() && request.auth.token.role in roles;
+    }
+    
+    function isValidEmail(email) {
+      return email is string && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+    
+    function isValidString(value, minLength, maxLength) {
+      return value is string && value.size() >= minLength && value.size() <= maxLength;
+    }
+    
+    function isValidTimestamp(value) {
+      return value is timestamp;
+    }
+    
+    function isValidNumber(value, min, max) {
+      return value is number && value >= min && value <= max;
+    }
+    
+    // Users collection - for role-based access control
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+    
+    // Students collection - users can read/write their own data
+    match /students/{userId} {
+      allow read, write: if isOwner(userId) || isAdvisorOrAdmin();
+      allow read: if hasAnyRole(['advisor', 'admin']);
+      
+      // Validate student data on write
+      allow create: if isOwner(userId) && 
+        isValidString(resource.data.firstName, 1, 50) &&
+        isValidString(resource.data.lastName, 1, 50) &&
+        isValidEmail(resource.data.email) &&
+        isValidString(resource.data.locale, 2, 5) &&
+        isValidTimestamp(resource.data.createdAt) &&
+        isValidTimestamp(resource.data.updatedAt);
+        
+      allow update: if isOwner(userId) && 
+        isValidString(resource.data.firstName, 1, 50) &&
+        isValidString(resource.data.lastName, 1, 50) &&
+        isValidEmail(resource.data.email) &&
+        isValidString(resource.data.locale, 2, 5) &&
+        isValidTimestamp(resource.data.updatedAt);
+    }
+    
+    // Staff collection - only admins can manage
+    match /staff/{staffId} {
+      allow read: if hasAnyRole(['admin', 'advisor']);
+      allow write: if hasRole('admin');
+      
+      allow create: if hasRole('admin') &&
+        isValidString(resource.data.firstName, 1, 50) &&
+        isValidString(resource.data.lastName, 1, 50) &&
+        isValidEmail(resource.data.email) &&
+        resource.data.role in ['advisor', 'admin'] &&
+        isValidTimestamp(resource.data.createdAt) &&
+        isValidTimestamp(resource.data.updatedAt);
+    }
+    
+    // Tickets collection - users can create/read their own, advisors can read all
+    match /tickets/{ticketId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow create: if isAuthenticated() && 
+        isOwner(request.resource.data.studentId) &&
+        isValidString(request.resource.data.title, 1, 200) &&
+        isValidString(request.resource.data.description, 1, 2000) &&
+        request.resource.data.status in ['open', 'in_progress', 'resolved', 'closed'] &&
+        request.resource.data.priority in ['low', 'medium', 'high', 'urgent'] &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+      allow update: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+    }
+    
+    // Knowledge base - read for all authenticated users, write for admins only
+    match /knowledgeDocs/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if hasRole('admin');
+      
+      allow create: if hasRole('admin') &&
+        isValidString(request.resource.data.title, 1, 200) &&
+        isValidString(request.resource.data.content, 1, 10000) &&
+        request.resource.data.category in ['academic', 'administrative', 'technical', 'general'] &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Tasks collection - students can read their own, advisors can read/write
+    match /tasks/{taskId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow write: if hasAnyRole(['advisor', 'admin']);
+      
+      allow create: if hasAnyRole(['advisor', 'admin']) &&
+        isValidString(request.resource.data.title, 1, 200) &&
+        isValidString(request.resource.data.description, 1, 2000) &&
+        request.resource.data.status in ['pending', 'in_progress', 'completed', 'overdue'] &&
+        request.resource.data.priority in ['low', 'medium', 'high'] &&
+        isValidTimestamp(request.resource.data.dueDate) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Courses collection - read for all authenticated users, write for admins
+    match /courses/{courseId} {
+      allow read: if isAuthenticated();
+      allow write: if hasRole('admin');
+      
+      allow create: if hasRole('admin') &&
+        isValidString(request.resource.data.name, 1, 100) &&
+        isValidString(request.resource.data.code, 1, 20) &&
+        isValidString(request.resource.data.description, 1, 1000) &&
+        isValidNumber(request.resource.data.credits, 1, 10) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Enrollments collection - students can read their own, advisors can read all
+    match /enrollments/{enrollmentId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow write: if hasAnyRole(['advisor', 'admin']);
+      
+      allow create: if hasAnyRole(['advisor', 'admin']) &&
+        request.resource.data.status in ['enrolled', 'dropped', 'completed'] &&
+        isValidTimestamp(request.resource.data.enrolledAt) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Schedules collection - students can read their own, advisors can read all
+    match /schedules/{scheduleId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow write: if hasAnyRole(['advisor', 'admin']);
+      
+      allow create: if hasAnyRole(['advisor', 'admin']) &&
+        isValidString(request.resource.data.dayOfWeek, 1, 10) &&
+        isValidString(request.resource.data.startTime, 1, 10) &&
+        isValidString(request.resource.data.endTime, 1, 10) &&
+        isValidString(request.resource.data.location, 1, 100) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Fees collection - students can read their own, advisors can read all
+    match /fees/{feeId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow write: if hasAnyRole(['advisor', 'admin']);
+      
+      allow create: if hasAnyRole(['advisor', 'admin']) &&
+        isValidString(request.resource.data.type, 1, 50) &&
+        isValidString(request.resource.data.description, 1, 200) &&
+        isValidNumber(request.resource.data.amount, 0, 100000) &&
+        request.resource.data.status in ['pending', 'paid', 'overdue', 'waived'] &&
+        isValidTimestamp(request.resource.data.dueDate) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Payments collection - students can read their own, advisors can read all
+    match /payments/{paymentId} {
+      allow read: if isOwner(resource.data.studentId) || hasAnyRole(['advisor', 'admin']);
+      allow write: if hasAnyRole(['advisor', 'admin']);
+      
+      allow create: if hasAnyRole(['advisor', 'admin']) &&
+        isValidString(request.resource.data.method, 1, 50) &&
+        isValidString(request.resource.data.transactionId, 1, 100) &&
+        isValidNumber(request.resource.data.amount, 0, 100000) &&
+        request.resource.data.status in ['pending', 'completed', 'failed', 'refunded'] &&
+        isValidTimestamp(request.resource.data.paidAt) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Locales collection - read for all authenticated users, write for admins
+    match /locales/{localeId} {
+      allow read: if isAuthenticated();
+      allow write: if hasRole('admin');
+    }
+    
+    // Events collection - read for all authenticated users, write for admins
+    match /events/{eventId} {
+      allow read: if isAuthenticated();
+      allow write: if hasRole('admin');
+      
+      allow create: if hasRole('admin') &&
+        isValidString(request.resource.data.title, 1, 200) &&
+        isValidString(request.resource.data.description, 1, 2000) &&
+        isValidString(request.resource.data.location, 1, 100) &&
+        isValidTimestamp(request.resource.data.startDate) &&
+        isValidTimestamp(request.resource.data.endDate) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Audit logs - read/write for admins only
+    match /auditLogs/{logId} {
+      allow read, write: if hasRole('admin');
+      
+      allow create: if hasRole('admin') &&
+        isValidString(request.resource.data.action, 1, 100) &&
+        isValidString(request.resource.data.resource, 1, 100) &&
+        isValidString(request.resource.data.userId, 1, 100) &&
+        isValidTimestamp(request.resource.data.timestamp);
+    }
+    // Fees collection - students can read their own, admins can read/write all
+    match /fees/{feeId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && request.resource.data.ownerId == request.auth.uid);
+      
+      allow create: if isAdmin() && 
+        isValidString(request.resource.data.name, 1, 200) &&
+        isValidNumber(request.resource.data.amount, 0, 1000000) &&
+        request.resource.data.status in ['pending', 'paid', 'overdue', 'waived'] &&
+        request.resource.data.category in ['tuition', 'fees', 'housing', 'meal', 'other'] &&
+        isValidTimestamp(request.resource.data.dueDate) &&
+        isValidTimestamp(request.resource.data.createdAt) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+    }
+    
+    // Payments collection - students can read their own, admins can read/write all
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && request.resource.data.ownerId == request.auth.uid);
+      
+      allow create: if isAdmin() && 
+        isValidNumber(request.resource.data.amount, 0, 1000000) &&
+        request.resource.data.method in ['credit_card', 'bank_transfer', 'cash', 'check', 'financial_aid'] &&
+        request.resource.data.status in ['initiated', 'settled', 'failed', 'refunded'] &&
+        isValidTimestamp(request.resource.data.createdAt);
+    }
+    
+    // Analytics sentiments - admin read only, writes via trusted backends
+    match /analytics_sentiments/{docId} {
+      allow read: if isAdmin();
+      allow write: if false; // writes via Cloud Functions or Admin SDK only
+    }
+    
+    // Analytics summary - admin read only, writes via trusted backends  
+    match /analytics_summary_daily/{docId} {
+      allow read: if isAdmin();
+      allow write: if false; // updated by scheduled backend jobs
+    }
+    
+    // Audit logs - admin read only, writes via trusted backends
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false; // writes via Admin SDK only
+    }
+    
+    // Fee waivers - admin read only, writes via trusted backends
+    match /fee_waivers/{waiverId} {
+      allow read: if isAdmin();
+      allow write: if false; // writes via Admin SDK only
+    }
+  }
+}
